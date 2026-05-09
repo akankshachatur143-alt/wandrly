@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Globe Loader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<!-- body class is one of: state-empty | state-pinned | state-itinerary -->
+<body class="state-empty" data-popup-root>
+
+  <!-- background photo grid (shared across all states) -->
+  <div class="bg-grid" aria-hidden="true">
+    <div class="bg-cell" style="background-image: url('img/mountains.jpg')"></div>
+    <div class="bg-cell" style="background-image: url('img/mustard.jpg')"></div>
+    <div class="bg-cell" style="background-image: url('img/poppies.jpg')"></div>
+    <div class="bg-cell" style="background-image: url('img/meadow.jpg')"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- frosted card -->
+  <main class="card">
+
+    <!-- ============ STATE: EMPTY ============ -->
+    <section class="state state--empty" data-state="empty">
+      <header class="hdr">
+        <span class="hdr-glyph"><img src="img/header-logo.png" width="24" height="24" style="border-radius:4px;" /></span>
+        <h1 class="hdr-title">Wandrly</h1>
+        <span class="badge"><span class="badge-pin"></span><span data-bind="count">0</span></span>
+      </header>
+      <div class="rule"></div>
+
+      <div class="empty-body">
+        <div class="empty-pin">
+          <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" class="anim-bob">
+            <path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13Z" fill="#EA4335" stroke="rgba(0,0,0,0.12)" stroke-width="0.6"/>
+            <circle cx="12" cy="9" r="2.6" fill="#fff"/>
+          </svg>
+        </div>
+        <h2 class="empty-title">Hey there!</h2>
+        <p class="empty-sub">Browse Maps, pin the places you love, and let Wandrly turn them into a day-by-day itinerary instantly.</p>
+      </div>
+    </section>
+
+    <!-- ============ STATE: PINNED ============ -->
+    <section class="state state--pinned" data-state="pinned">
+      <header class="hdr">
+        <span class="hdr-glyph"><img src="img/header-logo.png" width="24" height="24" style="border-radius:4px;" /></span>
+        
+        <h1 class="hdr-title">Pinned Locations</h1>
+        <span class="badge"><span class="badge-pin"></span><span data-bind="count">0</span></span>
+      </header>
+      <div class="rule"></div>
+
+      <div class="section-label">Saved places</div>
+      <ul class="place-list" data-bind="places"></ul>
+    </section>
+
+    <!-- ============ STATE: ITINERARY ============ -->
+    <section class="state state--itinerary" data-state="itinerary">
+      <header class="hdr">
+        <button class="hdr-back" data-action="back" aria-label="Back">
+          <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+            <path d="M9 3l-4 4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </button>
+        <h1 class="hdr-title">Itinerary</h1>
+        <span class="badge"><span class="badge-pin"></span><span data-bind="count">0</span></span>
+      </header>
+      <div class="rule"></div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num" data-bind="placeCount">0</div>
+          <div class="stat-lbl">Places</div>
+        </div>
+        </div>
+      <div class="section-label">Trip details</div>
+
+      <div class="row-input">
+        <span class="row-input-lbl">Number of days</span>
+        <div class="stepper">
+          <button data-action="days-dec" aria-label="Fewer days">−</button>
+          <span data-bind="days">3</span>
+          <button data-action="days-inc" aria-label="More days">+</button>
+        </div>
+      </div>
+
+      <div class="trip-style">
+        <div class="trip-style-lbl">Trip style</div>
+        <div class="seg" role="tablist">
+          <button class="seg-btn" data-style="Relaxed">Relaxed</button>
+          <button class="seg-btn is-active" data-style="Balanced">Balanced</button>
+          <button class="seg-btn" data-style="Packed">Packed</button>
+        </div>
+      </div>
+
+      <button class="btn btn--blue" data-action="generate">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6L12 3z" fill="#FBBC04"/>
+        </svg>
+        <span>Generate itinerary</span>
+      </button>
+
+      <div class="footnote">
+        <a data-action="clear" href="#">Clear all pins</a>
+        <span class="footnote-dot">·</span>
+        <span class="footnote-mark">POWERED BY AI</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
